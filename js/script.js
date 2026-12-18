@@ -12,7 +12,7 @@ btnComecar.addEventListener("click", function () {
 
 // CONFIGURAÇÕES DE DATA
 
-const aniversario = new Date(2026, 11, 18, 0, 0, 0);
+const aniversario = new Date(2026, 11, 18, 0, 0, 1);
 
 // CONTADOR
 
@@ -100,27 +100,25 @@ const mensagemCarta = document.getElementById("mensagemCarta");
 
 if (btnAbrirCarta && envelope && mensagemCarta) {
     btnAbrirCarta.addEventListener("click", function () {
-
         envelope.hidden = true;
         mensagemCarta.hidden = false;
         mensagemCarta.classList.add("carta-revelada");
-
-        // LIBERA A SEGUNDA GALERIA
-        const galeriaDela = document.getElementById("galeriaDela");
-
-        galeriaDela.hidden = false;
-        galeriaDela.classList.add("revelar-galeria");
-
-        setTimeout(() => {
-            galeriaDela.scrollIntoView({
-                behavior: "smooth"
-            });
-        }, 1000);
-
+        mensagemCarta.scrollIntoView({ behavior: "smooth" });
     });
 }
 
+// CONTINUAR PARA A SEGUNDA GALERIA
 
+const btnContinuarGaleria = document.getElementById("btnContinuarGaleria");
+const galeriaDela = document.getElementById("galeriaDela");
+
+if (btnContinuarGaleria && galeriaDela) {
+    btnContinuarGaleria.addEventListener("click", function () {
+        galeriaDela.hidden = false;
+        galeriaDela.classList.add("revelar-galeria");
+        galeriaDela.scrollIntoView({ behavior: "smooth" });
+    });
+}
 
 // ANIMAÇÃO DA CARTA AO ENTRAR NA TELA
 
@@ -164,7 +162,7 @@ carregamento.hidden = false;
 
 carregamento.scrollIntoView({ behavior: "smooth" });
 
-// AGUARDA 2 SEGUNDOS
+// AGUARDA 4 SEGUNDOS
 setTimeout(function () {
 
     // ESCONDE O CARREGAMENTO
@@ -190,10 +188,9 @@ setTimeout(function () {
 
     playerMusica.innerHTML = `
         <iframe
-            width="1"
-            height="1"
-            src="https://www.youtube.com/embed/njggQjaDXc8?autoplay=1&playsinline=1"
-            title="Friends - BTS"
+            width="320"
+            height="180"
+            src="https://www.youtube.com/embed/njggQjaDXc8?playsinline=1"
             allow="autoplay; encrypted-media"
             referrerpolicy="strict-origin-when-cross-origin">
         </iframe>
